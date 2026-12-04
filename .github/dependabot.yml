@@ -1,12 +1,15 @@
 version: 2
 updates:
-  # Enable version updates for npm
+  # Enable version updates for Bun
   - package-ecosystem: "bun"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     assignees:
       - "charlite"
+    labels:
+      - "dependencies"
+      - "automerge"
     commit-message:
       prefix: "chore"
       include: "scope"
@@ -14,6 +17,12 @@ updates:
     allow:
       - dependency-type: "direct"
       - dependency-type: "indirect"
+    groups:
+      radix-ui:
+        patterns:
+          - "@radix-ui/*"
+      development-dependencies:
+        dependency-type: "development"
     # Ignore major version updates for stability
     ignore:
       - dependency-name: "*"
@@ -29,6 +38,13 @@ updates:
       interval: "weekly"
     assignees:
       - "charlite"
+    labels:
+      - "dependencies"
+      - "automerge"
     commit-message:
       prefix: "ci"
       include: "scope"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
